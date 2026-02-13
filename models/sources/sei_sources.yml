@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: sei_raw
+    description: Raw data from the SEI accounting platform (system of record).
+    schema: "{{ var('sei_schema', 'raw_sei') }}"
+
+    tables:
+      - name: securities
+        description: SEI securities master table.
+        columns:
+          - name: sec_id
+            tests:
+              - unique
+              - not_null
+          - name: sec_name
+          - name: cusip_num
+          - name: isin_code
+          - name: sedol_code
+          - name: ticker_sym
+          - name: sec_type_code
+          - name: asset_cls_code
+          - name: sub_asset_cls_code
+          - name: currency_code
+          - name: country_code
+          - name: issuer_name
+          - name: maturity_dt
+          - name: coupon_rate
+          - name: price_amt
+          - name: price_dt
+          - name: mkt_cap_amt
+          - name: sector_code
+          - name: status_flag
+
+      - name: asset_classes
+        description: SEI asset class hierarchy reference table.
+        columns:
+          - name: asset_cls_code
+            tests:
+              - unique
+              - not_null
+          - name: asset_cls_name
+          - name: parent_cls_code
+          - name: hierarchy_level
+          - name: is_active
+
+      - name: security_classifications
+        description: SEI security-to-classification junction table.
+        columns:
+          - name: sec_id
+            tests:
+              - not_null

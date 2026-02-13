@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: map_sei_to_advent_asset_class
+    description: Level 1 crosswalk - SEI asset class to Advent asset class.
+    columns:
+      - name: sei_asset_class_code
+        tests:
+          - unique
+          - not_null
+      - name: advent_asset_class
+        tests:
+          - not_null
+      - name: advent_asset_class_code
+        tests:
+          - not_null
+      - name: mapping_method
+        tests:
+          - accepted_values:
+              values: ['DIRECT', 'PARENT_ROLLUP', 'FALLBACK']
+
+  - name: map_sei_to_advent_strategy
+    description: Level 2 crosswalk - SEI strategy to Advent strategy.
+    columns:
+      - name: security_id
+        tests:
+          - unique
+          - not_null
+      - name: advent_strategy_code
+        tests:
+          - not_null
+      - name: advent_strategy_desc
+        tests:
+          - not_null
+      - name: strategy_mapping_method
+        tests:
+          - accepted_values:
+              values: ['DIRECT', 'ASSET_CLASS_DEFAULT', 'FALLBACK']

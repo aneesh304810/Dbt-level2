@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_sei_securities
+    description: Cleaned and normalized SEI securities data.
+    columns:
+      - name: security_id
+        tests:
+          - unique
+          - not_null
+      - name: asset_class_code
+        tests:
+          - not_null
+
+  - name: stg_sei_asset_class
+    description: Hierarchy-resolved SEI asset class reference data.
+    columns:
+      - name: asset_class_code
+        tests:
+          - unique
+          - not_null
+      - name: asset_class_name
+        tests:
+          - not_null
